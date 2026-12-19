@@ -1,0 +1,18 @@
+{
+  "name": "lawcrm",
+  "version": "1.0.0",
+  "description": "律所 CRM 客户·案件·经营一体化管理系统",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "seed": "node server/seed.js --force"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {
+    "jsdom": "^31.0.1"
+  }
+}

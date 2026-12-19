@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="律所 CRM 客户·案件·经营一体化管理系统">
+<meta name="theme-color" content="#14342b">
+<title>登录 · 律所 CRM 管理系统</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314342b'/%3E%3Cpath d='M16 7v18M11 25h10M16 9l7 2M16 9l-7 2' stroke='%23e3cf9f' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3Cpath d='M9 11l-2.4 5.6a3.2 3.2 0 0 0 4.8 0L9 11zM23 11l-2.4 5.6a3.2 3.2 0 0 0 4.8 0L23 11z' stroke='%23e3cf9f' stroke-width='1.4' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+<div class="login-page">
+  <section class="login-brand">
+    <div class="brand-logo">
+      <div class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3.5v17"/><path d="M8 20.5h8"/><path d="M12 5.6l7 2"/><path d="M12 5.6l-7 2"/>
+          <path d="M5 7.6l-2.4 5.8a3.3 3.3 0 0 0 4.8 0L5 7.6z"/><path d="M19 7.6l-2.4 5.8a3.3 3.3 0 0 0 4.8 0L19 7.6z"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">律所 CRM</div>
+        <div class="brand-en">Law Firm Management</div>
+      </div>
+    </div>
+
+    <div class="login-hero">
+      <span class="eyebrow">客户 · 案件 · 经营 一体化</span>
+      <h1>一套系统<br>管好律所的<em>三条主线</em></h1>
+      <p>从咨询线索到案件归档，从合同签约到回款结算，全流程留痕、进度可查、数据自动汇总，让律所经营不再靠挨个问。</p>
+
+      <div class="login-features">
+        <div class="login-feature">
+          <b>客户转化可追溯</b>
+          <span>咨询记录、跟进阶段、签约结果全链路沉淀</span>
+        </div>
+        <div class="login-feature">
+          <b>案件进度实时可见</b>
+          <span>关键节点自动推进，超期风险提前预警</span>
+        </div>
+        <div class="login-feature">
+          <b>经营数据自动汇总</b>
+          <span>收入、成本、回款、利润一屏掌握</span>
+        </div>
+        <div class="login-feature">
+          <b>人员流动不怕断层</b>
+          <span>客户案件一键交接，文书待办完整顺延</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="login-foot">© 2026 律所 CRM · 客户案件经营一体化管理平台 · 数据本地化存储</div>
+  </section>
+
+  <section class="login-panel">
+    <div class="login-card">
+      <h2>欢迎回来</h2>
+      <p class="sub">请使用律所账号登录管理系统</p>
+
+      <div class="login-notice" role="note">
+        <span class="login-notice-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/><path d="M12 7.6v5.2"/><path d="M12 16.4h.01"/>
+          </svg>
+        </span>
+        <div class="login-notice-body">
+          <b>登录提醒</b>
+          <span>管理员账号 <code>admin</code>，密码 <code>123456</code></span>
+        </div>
+        <button type="button" class="login-notice-fill" id="fillDemo">一键填入</button>
+      </div>
+
+      <div class="login-error" id="loginError" role="alert"></div>
+
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="account">登录账号</label>
+          <input class="input" id="account" name="account" type="text" autocomplete="username"
+                 placeholder="admin" required autofocus>
+        </div>
+        <div class="field">
+          <label for="password">密码</label>
+          <input class="input" id="password" name="password" type="password" autocomplete="current-password" placeholder="请输入密码" required>
+        </div>
+        <button class="btn btn-primary btn-block" id="submitBtn" type="submit">登 录</button>
+      </form>
+
+      <div class="login-hint">
+        管理员账号 <code>admin</code> · 密码 <code>123456</code><br>
+        律师账号 <code>lisi</code> · <code>wangxue</code>（密码 <code>123456</code>，也可填邮箱）
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var form = document.getElementById('loginForm');
+  var errBox = document.getElementById('loginError');
+  var btn = document.getElementById('submitBtn');
+  var accountInput = document.getElementById('account');
+
+  // 托管平台（如工作台云）要求每个请求都带 sharecode，从当前地址继承
+  var SC = '';
+  try {
+    var scm = /[?&]sharecode=([^&#]+)/.exec(location.search || '');
+    if (scm) SC = decodeURIComponent(scm[1]);
+  } catch (e) { SC = ''; }
+  function withShare(url) {
+    if (!SC) return url;
+    return url + (url.indexOf('?') === -1 ? '?' : '&') + 'sharecode=' + encodeURIComponent(SC);
+  }
+  var APP_URL = withShare('/app');
+
+  // 已登录直接进入系统
+  try {
+    var t = localStorage.getItem('lawcrm_token');
+    if (t) {
+      fetch(withShare('/api/auth/me'), { headers: { Authorization: 'Bearer ' + t, 'X-Auth-Token': t } })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) { if (d && d.user) location.replace(APP_URL); });
+    }
+  } catch (e) { /* 忽略隐私模式异常 */ }
+
+  // 记住上次登录的账号
+  try {
+    var saved = localStorage.getItem('lawcrm_last_account');
+    if (saved) accountInput.value = saved;
+  } catch (e) {}
+
+  // 一键填入管理员演示账号
+  var fillBtn = document.getElementById('fillDemo');
+  if (fillBtn) {
+    fillBtn.addEventListener('click', function () {
+      accountInput.value = 'admin';
+      document.getElementById('password').value = '123456';
+      errBox.classList.remove('show');
+      document.getElementById('password').focus();
+    });
+  }
+
+  function showError(msg) {
+    errBox.textContent = msg;
+    errBox.classList.add('show');
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    errBox.classList.remove('show');
+    var account = accountInput.value.trim();
+    var password = document.getElementById('password').value;
+    if (!account || !password) {
+      showError('请填写账号和密码');
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = '登录中…';
+    fetch(withShare('/api/auth/login'), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: account, password: password }),
+    })
+      .then(function (r) {
+        return r.text().then(function (txt) {
+          var data;
+          try { data = JSON.parse(txt); } catch (e) {
+            // 托管平台缺少 sharecode 时会返回说明页面而不是 JSON
+            throw new Error('登录接口返回异常（HTTP ' + r.status + '），请确认使用完整的分享链接打开');
+          }
+          return { ok: r.ok, data: data };
+        });
+      })
+      .then(function (res) {
+        if (!res.ok) throw new Error(res.data.error || '登录失败');
+        try { localStorage.setItem('lawcrm_last_account', account); } catch (e) {}
+        localStorage.setItem('lawcrm_token', res.data.token);
+        localStorage.setItem('lawcrm_user', JSON.stringify(res.data.user));
+        location.replace(APP_URL);
+      })
+      .catch(function (e) {
+        showError(e.message || '网络异常，请稍后重试');
+        btn.disabled = false;
+        btn.textContent = '登 录';
+      });
+  });
+})();
+</script>
+</body>
+</html>

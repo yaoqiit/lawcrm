@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="律所 CRM 客户·案件·经营一体化管理系统">
+<meta name="theme-color" content="#14342b">
+<title>工作台 · 律所 CRM</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314342b'/%3E%3Cpath d='M16 7v18M11 25h10M16 9l7 2M16 9l-7 2' stroke='%23e3cf9f' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3Cpath d='M9 11l-2.4 5.6a3.2 3.2 0 0 0 4.8 0L9 11zM23 11l-2.4 5.6a3.2 3.2 0 0 0 4.8 0L23 11z' stroke='%23e3cf9f' stroke-width='1.4' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3.5v17"/><path d="M8 20.5h8"/><path d="M12 5.6l7 2"/><path d="M12 5.6l-7 2"/>
+          <path d="M5 7.6l-2.4 5.8a3.3 3.3 0 0 0 4.8 0L5 7.6z"/><path d="M19 7.6l-2.4 5.8a3.3 3.3 0 0 0 4.8 0L19 7.6z"/>
+        </svg>
+      </div>
+      <div>
+        <div class="t">律所 CRM</div>
+        <div class="s">LAW FIRM OS</div>
+      </div>
+    </div>
+    <nav class="nav" id="nav" aria-label="主导航"></nav>
+    <div class="sidebar-foot">
+      <div class="user-chip" id="userChip"></div>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="打开菜单">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <div class="flex-center">
+        <span class="page-title" id="pageTitle">工作台</span>
+        <span class="page-sub" id="pageSub"></span>
+      </div>
+      <div class="spacer"></div>
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="globalSearch" type="search" placeholder="搜索客户 / 案件 / 案号" aria-label="全局搜索">
+      </div>
+      <div id="topActions" class="flex-center gap-8"></div>
+    </header>
+    <div class="view" id="view" role="region" aria-live="polite"></div>
+  </main>
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="drawer-head" id="drawerHead"></div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot" id="drawerFoot"></div>
+</aside>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="drawer-head" id="modalHead"></div>
+  <div class="drawer-body" id="modalBody"></div>
+  <div class="drawer-foot" id="modalFoot"></div>
+</div>
+
+<div class="toast-host" id="toastHost" aria-live="polite"></div>
+
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/ui.js"></script>
+<script src="/assets/js/charts.js"></script>
+<script>window.Views = window.Views || {};</script>
+<script src="/assets/js/views/dashboard.js"></script>
+<script src="/assets/js/views/customers.js"></script>
+<script src="/assets/js/views/cases.js"></script>
+<script src="/assets/js/views/finance.js"></script>
+<script src="/assets/js/views/handover.js"></script>
+<script src="/assets/js/views/todos.js"></script>
+<script src="/assets/js/views/admin.js"></script>
+<script src="/assets/js/app.js"></script>
+</body>
+</html>
